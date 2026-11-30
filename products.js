@@ -71,7 +71,7 @@ const PRODUCTS = [
     color: "Noir",
     price: 9999,
     compareAt: 11999,
-    sizes: ["S", "M", "L"],
+    sizes: ["S", "M", "L", "XL"],
     available: true,
     front: "images/hoodie-staysodd-avant.jpg",
     back: "images/hoodie-staysodd-arriere.jpg",
