@@ -1,0 +1,145 @@
+/* ODD APPAREL — Meta ads, campagne -15% code ODD15 */
+@font-face { font-family: "Anton"; src: url(fonts/anton-latin-400-normal.woff2) format("woff2"); font-weight: 400; }
+@font-face { font-family: "Plex Mono"; src: url(fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2"); font-weight: 400; }
+@font-face { font-family: "Plex Mono"; src: url(fonts/ibm-plex-mono-latin-500-normal.woff2) format("woff2"); font-weight: 500; }
+@font-face { font-family: "Plex Mono"; src: url(fonts/ibm-plex-mono-latin-700-normal.woff2) format("woff2"); font-weight: 700; }
+@font-face { font-family: "Inter"; src: url(fonts/inter-latin-500-normal.woff2) format("woff2"); font-weight: 500; }
+@font-face { font-family: "Inter"; src: url(fonts/inter-latin-600-normal.woff2) format("woff2"); font-weight: 600; }
+@font-face { font-family: "Inter"; src: url(fonts/inter-latin-700-normal.woff2) format("woff2"); font-weight: 700; }
+@font-face { font-family: "Inter"; src: url(fonts/inter-latin-800-normal.woff2) format("woff2"); font-weight: 800; }
+
+:root {
+  --volt: #DFFF1F;   /* jaune-vert acide : arrête le scroll */
+  --orange: #FF5A1F; /* orange ODD */
+  --purple: #7A2BFF; /* violet de l'étoile du logo */
+  --blue: #2340FF;   /* bleu électrique */
+  --ink: #0B0B0B;
+  --paper: #F4F2EA;
+  --display: "Anton", Impact, sans-serif;
+  --mono: "Plex Mono", ui-monospace, monospace;
+  --sans: "Inter", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; overflow: hidden; }
+body { font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+body.feed { height: 1350px; }
+body.story { height: 1920px; }
+
+/* Thèmes de fond */
+.t-volt   { background: var(--volt);   color: var(--ink);   --fg: var(--ink);   --accent: var(--purple); --soft: rgba(11,11,11,.55); }
+.t-blue   { background: var(--blue);   color: #fff;         --fg: #fff;         --accent: var(--volt);   --soft: rgba(255,255,255,.7); }
+.t-purple { background: var(--purple); color: #fff;         --fg: #fff;         --accent: var(--volt);   --soft: rgba(255,255,255,.72); }
+.t-orange { background: var(--orange); color: var(--ink);   --fg: var(--ink);   --accent: #fff;          --soft: rgba(11,11,11,.6); }
+
+.frame { position: absolute; inset: 0; padding: 0 56px; }
+
+/* Barre du haut */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { font-family: var(--mono); font-weight: 700; font-size: 26px; letter-spacing: .2em; }
+.tag { font-family: var(--mono); font-weight: 700; font-size: 24px; letter-spacing: .16em; padding: 6px 16px 5px; background: var(--ink); color: var(--volt); }
+.tag.on-ink { background: var(--volt); color: var(--ink); }
+
+.display { font-family: var(--display); font-weight: 400; line-height: .86; text-transform: uppercase; letter-spacing: -.005em; }
+
+/* Coupon code promo */
+.coupon {
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  background: var(--ink); color: #fff; padding: 18px 28px;
+  outline: 3px dashed var(--volt); outline-offset: -12px;
+}
+.coupon .lbl { font-family: var(--mono); font-weight: 700; font-size: 22px; letter-spacing: .16em; line-height: 1.35; color: #fff; }
+.coupon .lbl b { color: var(--volt); font-weight: 700; }
+.coupon .code { font-family: var(--display); font-size: 104px; line-height: .9; color: var(--volt); letter-spacing: .02em; }
+.coupon.purple { background: var(--purple); outline-color: #fff; }
+.coupon.purple .code { color: #fff; }
+
+/* Bandeau défilant "toutes les tailles" */
+.ticker {
+  position: absolute; left: -40px; right: -40px; height: 74px;
+  display: flex; align-items: center; gap: 28px; white-space: nowrap;
+  font-family: var(--display); font-size: 44px; letter-spacing: .02em; text-transform: uppercase;
+  transform: rotate(-2.2deg); box-shadow: 0 10px 0 rgba(0,0,0,.18);
+}
+.ticker .star { font-size: 30px; }
+.ticker.ink { background: var(--ink); color: var(--volt); }
+.ticker.purple { background: var(--purple); color: #fff; }
+.ticker.purple .star { color: var(--volt); }
+.ticker.volt { background: var(--volt); color: var(--ink); }
+.ticker.volt .star { color: var(--purple); }
+
+/* Pastille ronde -15% */
+.seal {
+  position: absolute; width: 210px; height: 210px; border-radius: 50%;
+  display: grid; place-items: center; text-align: center;
+  background: var(--orange); color: var(--ink); transform: rotate(-12deg);
+  box-shadow: 0 0 0 6px var(--ink);
+}
+.seal .p { font-family: var(--display); font-size: 92px; line-height: .8; }
+.seal .s { font-family: var(--mono); font-weight: 700; font-size: 19px; letter-spacing: .12em; margin-top: 8px; }
+
+/* Prix */
+.old { font-family: var(--mono); font-weight: 500; font-size: 22px; text-decoration: line-through; text-decoration-thickness: 2px; color: var(--soft); white-space: nowrap; }
+.now { font-family: var(--display); font-size: 48px; line-height: 1; white-space: nowrap; }
+
+/* Grille de produits (promo) */
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 28px; }
+.prod .ph { height: 100%; display: flex; align-items: flex-end; justify-content: center; }
+.prod .ph img { max-width: 92%; max-height: 100%; object-fit: contain; filter: drop-shadow(0 14px 14px rgba(0,0,0,.28)); }
+.prod .name { font-weight: 700; font-size: 25px; margin-top: 12px; letter-spacing: -.01em; white-space: nowrap; }
+.prod .row { display: flex; align-items: baseline; gap: 12px; margin-top: 2px; }
+
+/* Pied */
+.url { display: flex; align-items: center; gap: 22px; font-family: var(--display); font-size: 70px; line-height: 1; }
+.url svg { width: 52px; height: 52px; }
+
+/* Tailles */
+.sizes { display: flex; gap: 10px; }
+.sizes span {
+  font-family: var(--display); font-size: 34px; line-height: 1; min-width: 58px; text-align: center;
+  padding: 9px 10px 8px; border: 3px solid var(--fg); position: relative;
+}
+.ok { font-family: var(--mono); font-weight: 700; font-size: 20px; letter-spacing: .14em; }
+
+/* Outfits (feed 4:5) */
+.of-left { position: absolute; left: 56px; top: 56px; bottom: 56px; width: 470px; display: flex; flex-direction: column; }
+.of-right { position: absolute; right: 30px; top: 40px; bottom: 30px; width: 520px; }
+.of-right img { position: absolute; left: 50%; transform: translateX(-50%); filter: drop-shadow(0 22px 22px rgba(0,0,0,.35)); }
+.items { display: flex; flex-direction: column; gap: 18px; margin-top: 26px; }
+.item { display: grid; grid-template-columns: 96px 1fr; gap: 18px; align-items: center; }
+.item .th { width: 96px; height: 96px; display: grid; place-items: center; }
+.item .th img { max-width: 96px; max-height: 96px; object-fit: contain; filter: drop-shadow(0 6px 6px rgba(0,0,0,.25)); }
+.item .n { font-weight: 700; font-size: 29px; letter-spacing: -.01em; line-height: 1.1; }
+.item .m { font-family: var(--mono); font-weight: 500; font-size: 19px; letter-spacing: .08em; margin-top: 4px; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.item .m .o { text-decoration: line-through; text-decoration-thickness: 2px; color: var(--soft); }
+.item .m .p { font-weight: 700; }
+.item .z { font-family: var(--mono); font-weight: 700; font-size: 19px; letter-spacing: .12em; margin-top: 5px; color: var(--accent); }
+.t-volt .item .z { color: var(--purple); }
+
+.cta {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 84px; padding: 0 28px; font-family: var(--display); font-size: 46px; letter-spacing: .01em;
+  background: var(--ink); color: var(--volt);
+}
+.cta svg { width: 42px; height: 42px; }
+.t-blue .cta, .t-purple .cta { background: var(--volt); color: var(--ink); }
+.foot { font-family: var(--mono); font-weight: 500; font-size: 20px; letter-spacing: .14em; color: var(--soft); }
+
+/* Bloc prix outfit + puce code */
+.tot-l { font-family: var(--mono); font-weight: 700; font-size: 21px; letter-spacing: .16em; color: var(--soft); }
+.tot { display: flex; align-items: baseline; gap: 18px; margin-top: 6px; }
+.tot .now { font-size: 118px; line-height: .9; }
+.tot .old { font-size: 26px; }
+.chip { display: inline-flex; align-items: center; gap: 14px; padding: 8px 16px 8px 18px; margin-top: 16px; align-self: flex-start;
+  background: var(--purple); color: #fff; font-family: var(--mono); font-weight: 700; font-size: 19px; letter-spacing: .14em; }
+.chip b { font-family: var(--display); font-weight: 400; font-size: 44px; letter-spacing: .03em; line-height: 1; color: var(--volt); }
+.t-blue .chip, .t-purple .chip { background: var(--ink); }
+.title { font-size: 150px; margin-top: 30px; }
+.title .a { color: var(--accent); display: block; }
+.t-volt .title .a { color: var(--purple); }
+.t-volt .tag { background: var(--ink); color: var(--volt); }
+.t-blue .tag, .t-purple .tag { background: var(--volt); color: var(--ink); }
+.avail { align-self: flex-start; white-space: nowrap; margin-top: 30px; padding: 12px 18px 10px; font-family: var(--display); font-size: 37px; line-height: 1; letter-spacing: .01em;
+  background: var(--ink); color: var(--volt); transform: rotate(-1.5deg); text-transform: uppercase; }
+.t-blue .avail, .t-purple .avail { background: var(--volt); color: var(--ink); }
+.tot-l .old { margin-left: 14px; font-size: 22px; letter-spacing: .04em; }

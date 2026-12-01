@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Outfits ODD15 story</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+  /* Zone sûre Story/Reels : rien d'important au-dessus de 250px ni sous 1580px */
+  .top { position: absolute; left: 56px; right: 56px; top: 196px; }
+  .head { position: absolute; left: 52px; right: 56px; top: 262px; font-size: 172px; }
+  .head .a { display: block; color: #fff; }
+  .coupon { position: absolute; left: 56px; right: 56px; top: 586px; }
+  .ticker { top: 748px; justify-content: center; }
+  .tiles { position: absolute; left: 56px; right: 56px; top: 862px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .tile { height: 500px; position: relative; overflow: hidden; }
+  .tile img { position: absolute; left: 50%; transform: translateX(-50%); filter: drop-shadow(0 12px 12px rgba(0,0,0,.35)); }
+  .tile .up { top: 14px; height: 222px; z-index: 2; }
+  .tile .lo { top: 214px; height: 278px; z-index: 1; }
+  .tile.v { background: var(--volt); } .tile.b { background: var(--blue); } .tile.p { background: var(--purple); }
+  .lab { margin-top: 14px; }
+  .lab .k { font-family: var(--mono); font-weight: 700; font-size: 20px; letter-spacing: .12em; }
+  .lab .row { display: flex; align-items: baseline; gap: 10px; margin-top: 4px; }
+  .lab .now { font-size: 54px; }
+  .lab .old { font-size: 19px; }
+  .url { position: absolute; left: 56px; right: 56px; top: 1488px; justify-content: space-between; }
+  .url .ok { font-size: 20px; text-align: right; line-height: 1.4; }
+</style>
+</head>
+<body class="story t-orange">
+<div class="frame">
+  <header class="top"><span class="brand">ODD APPAREL</span><span class="tag">DROP HIVER</span></header>
+
+  <h1 class="display head">3 outfits<span class="a">-15% partout</span></h1>
+
+  <div class="coupon">
+    <div class="lbl">AVEC LE<br><b>CODE PROMO</b></div>
+    <div class="code">ODD15</div>
+    <div class="lbl" style="text-align:right">AU<br><b>PAIEMENT</b></div>
+  </div>
+
+  <div class="ticker ink">
+    <span>dispo</span><span class="star">✦</span><span>S · M · L · XL</span><span class="star">✦</span><span>Toutes les tailles dispo</span><span class="star">✦</span><span>S · M · L · XL</span><span class="star">✦</span><span>Toutes</span>
+  </div>
+
+  <div class="tiles">
+    <div>
+      <div class="tile v"><img class="up" src="img/jacket.png" alt=""><img class="lo" src="img/pants-noir.png" alt=""></div>
+      <div class="lab"><div class="k">01 · FULL BLACK</div><div class="row"><span class="now">327,22 $</span><span class="old">384,97 $</span></div></div>
+    </div>
+    <div>
+      <div class="tile b"><img class="up" src="img/jacket.png" alt=""><img class="lo" src="img/pants-brun.png" alt=""></div>
+      <div class="lab"><div class="k">02 · BRUN FONCÉ</div><div class="row"><span class="now">327,22 $</span><span class="old">384,97 $</span></div></div>
+    </div>
+    <div>
+      <div class="tile p"><img class="up" src="img/hoodie.png" alt=""><img class="lo" src="img/pants-noir-back.png" alt=""></div>
+      <div class="lab"><div class="k">03 · STAY ODD</div><div class="row"><span class="now">276,22 $</span><span class="old">324,97 $</span></div></div>
+    </div>
+  </div>
+
+  <div class="url">
+    <span>ODDAPPAREL.CA <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" style="vertical-align:middle;color:#fff"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+    <span class="ok">PRIX AVEC<br>LE CODE ODD15</span>
+  </div>
+</div>
+</body>
+</html>
